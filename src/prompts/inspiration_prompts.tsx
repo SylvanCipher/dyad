@@ -1,117 +1,119 @@
 import {
-  BadgeDollarSign,
-  CalendarDays,
-  Camera,
-  ChefHat,
-  Dumbbell,
-  GraduationCap,
-  HeartPulse,
-  Home,
-  Images,
-  MapPinned,
-  Music,
+  Binary,
+  Clock,
+  EyeOff,
+  FileLock2,
+  Gift,
+  Hash,
+  KeyRound,
+  Lock,
   Palette,
-  Sparkles,
-  Store,
-  Users,
-  Wand2,
+  Puzzle,
+  QrCode,
+  Radio,
+  Search,
+  ShieldCheck,
+  Ticket,
+  Timer,
 } from "lucide-react";
 
+// Starter ideas for the Cipher home screen: a mix of codes, secrets, privacy
+// and smart tools. Each one is a full prompt the user can send as-is.
 export const INSPIRATION_PROMPTS = [
   {
-    icon: <ChefHat className="size-5" />,
-    label: "Pantry recipe planner",
+    icon: <Lock className="size-5" />,
+    label: "Secret message encoder",
     prompt:
-      "Build a pantry recipe planner where I can enter ingredients I already have, get meal ideas, save favorites, and generate a weekly grocery list.",
+      "Build a secret message encoder where I write a note, lock it with a passphrase, and share a link or code that only opens when the same passphrase is entered.",
   },
   {
-    icon: <MapPinned className="size-5" />,
-    label: "Travel memory map",
+    icon: <KeyRound className="size-5" />,
+    label: "Password strength lab",
     prompt:
-      "Build an interactive travel memory map with pinned trips, photo cards, notes, filters by year, and a beautiful timeline of places I have visited.",
+      "Build a password strength lab that scores passphrases as I type, shows what to improve, and suggests strong memorable passwords I can copy.",
   },
   {
-    icon: <HeartPulse className="size-5" />,
-    label: "Mood check-in journal",
+    icon: <Puzzle className="size-5" />,
+    label: "Daily cipher puzzle",
     prompt:
-      "Build a mood check-in journal with daily reflections, emotion tags, streaks, gentle insights, and a calming dashboard that shows patterns over time.",
+      "Build a daily cipher puzzle game with a new coded message every day, hints, a streak counter, and a shareable result card.",
   },
   {
-    icon: <Store className="size-5" />,
-    label: "Indie shop landing page",
+    icon: <ShieldCheck className="size-5" />,
+    label: "Private notes vault",
     prompt:
-      "Build a polished landing page for an indie online shop with a hero section, featured products, customer quotes, newsletter signup, and a strong call to action.",
+      "Build a private notes vault that locks itself behind a PIN, groups notes with tags, and searches as I type.",
   },
   {
-    icon: <BadgeDollarSign className="size-5" />,
-    label: "Freelance invoice tracker",
+    icon: <QrCode className="size-5" />,
+    label: "QR invite maker",
     prompt:
-      "Build a freelance invoice tracker with client profiles, invoice status, monthly revenue charts, overdue reminders, and a clean dashboard.",
+      "Build a QR invite maker where I design an event page and get a scannable code that opens it, plus an RSVP list.",
   },
   {
-    icon: <Dumbbell className="size-5" />,
-    label: "Workout streak coach",
+    icon: <Gift className="size-5" />,
+    label: "Secret Santa draw",
     prompt:
-      "Build a workout streak coach with weekly plans, exercise cards, progress photos, habit streaks, and encouraging check-ins after each session.",
+      "Build a Secret Santa draw where I add names and wish lists, and each person gets a private link that shows their match.",
   },
   {
-    icon: <Users className="size-5" />,
-    label: "Tiny team CRM",
+    icon: <Search className="size-5" />,
+    label: "Scavenger hunt builder",
     prompt:
-      "Build a lightweight CRM for a small team with contact cards, deal stages, follow-up reminders, notes, and a simple sales pipeline board.",
+      "Build a scavenger hunt app with riddle clues, photo checkpoints, a countdown timer, and a live team leaderboard.",
   },
   {
-    icon: <Images className="size-5" />,
-    label: "Creative portfolio",
+    icon: <Radio className="size-5" />,
+    label: "Morse code trainer",
     prompt:
-      "Build a visual portfolio for a designer with project case studies, image galleries, testimonials, an about section, and a contact form.",
+      "Build a Morse code trainer with tapping practice, sound playback, daily challenges, and progress stats.",
   },
   {
-    icon: <GraduationCap className="size-5" />,
-    label: "Study sprint planner",
+    icon: <Binary className="size-5" />,
+    label: "Encode and decode studio",
     prompt:
-      "Build a study sprint planner with subjects, timed focus sessions, spaced-review reminders, progress charts, and a daily study agenda.",
+      "Build an encode and decode studio for Base64, hex, URL, and Morse code with live preview and one-click copy.",
   },
   {
-    icon: <Music className="size-5" />,
-    label: "Music discovery log",
+    icon: <Ticket className="size-5" />,
+    label: "Codes and coupons wallet",
     prompt:
-      "Build a music discovery log where I can save albums, rate tracks, write listening notes, filter by mood, and see my favorite genres over time.",
+      "Build a wallet for gift cards, loyalty codes, and coupons that shows each code at full brightness and reminds me before it expires.",
   },
   {
-    icon: <CalendarDays className="size-5" />,
-    label: "Event RSVP hub",
+    icon: <FileLock2 className="size-5" />,
+    label: "Document expiry tracker",
     prompt:
-      "Build an event RSVP hub with an invitation page, guest list, RSVP statuses, dietary notes, schedule, and a shareable event link.",
-  },
-  {
-    icon: <Camera className="size-5" />,
-    label: "Photo shoot planner",
-    prompt:
-      "Build a photo shoot planner with mood boards, shot lists, locations, model notes, schedules, and a checklist for gear and props.",
-  },
-  {
-    icon: <Wand2 className="size-5" />,
-    label: "AI writing workspace",
-    prompt:
-      "Build an AI writing workspace with document cards, tone presets, draft history, quick rewrite actions, and a distraction-free editor.",
-  },
-  {
-    icon: <Home className="size-5" />,
-    label: "Apartment hunt board",
-    prompt:
-      "Build an apartment hunt board with saved listings, commute notes, rent comparison, must-have filters, viewing schedule, and decision scores.",
+      "Build a document expiry tracker for passports, licenses, and warranties with renewal reminders and a clean timeline.",
   },
   {
     icon: <Palette className="size-5" />,
-    label: "Brand kit generator",
+    label: "Cipher art generator",
     prompt:
-      "Build a brand kit generator where I can enter a business idea and get color palettes, font pairings, logo directions, and sample social posts.",
+      "Build a cipher art generator that turns any phrase into a symmetric patterned poster I can download as a PNG.",
   },
   {
-    icon: <Sparkles className="size-5" />,
-    label: "Personal launch page",
+    icon: <Timer className="size-5" />,
+    label: "Escape room puzzle maker",
     prompt:
-      "Build a personal launch page for a new project with a bold hero, waitlist signup, feature teasers, social proof, and a launch countdown.",
+      "Build an escape room puzzle builder where I chain locks, riddles, and hidden keys into a timed game I can share with friends.",
+  },
+  {
+    icon: <EyeOff className="size-5" />,
+    label: "Anonymous feedback box",
+    prompt:
+      "Build an anonymous feedback box where people send honest notes, I reply in public threads, and nothing records who wrote what.",
+  },
+  {
+    icon: <Hash className="size-5" />,
+    label: "Secret word of the day",
+    prompt:
+      "Build a word of the day app with themed hints, a guess box, streaks, and a small archive of past answers.",
+  },
+  {
+    icon: <Clock className="size-5" />,
+    label: "Time capsule locker",
+    prompt:
+      "Build a time capsule locker where I seal letters, photos, and predictions that unlock automatically on a future date.",
   },
 ];
