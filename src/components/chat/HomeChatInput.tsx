@@ -36,6 +36,7 @@ import { useVoiceToText } from "@/hooks/useVoiceToText";
 import { useUserBudgetInfo } from "@/hooks/useUserBudgetInfo";
 import { showError } from "@/lib/toast";
 import { ipc } from "@/ipc/types";
+import { BRAND } from "@/brand";
 
 export function HomeChatInput({
   onSubmit,
@@ -79,7 +80,7 @@ export function HomeChatInput({
   ]);
   const placeholder = selectedApp
     ? `Send a message to ${selectedApp.name}...`
-    : `Ask Dyad to build ${typingText ?? ""}`;
+    : `Ask ${BRAND.name} to build ${typingText ?? ""}`;
 
   // Use the attachments hook
   const {
@@ -318,9 +319,7 @@ export function HomeChatInput({
                         className="hover:bg-primary/20 rounded-sm p-0.5 transition-colors"
                         aria-label="Deselect app"
                         data-testid="home-app-selector-clear"
-                      >
-                        <XIcon size={12} />
-                      </button>
+                      />
                     )}
                   </TooltipTrigger>
                   <TooltipContent>
