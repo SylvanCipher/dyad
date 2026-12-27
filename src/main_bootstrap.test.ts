@@ -156,8 +156,11 @@ describe("main process bootstrap", () => {
 
     expect(staticImports).toEqual([
       "electron",
+      "node:fs",
+      "node:path",
       "electron-log",
       "electron-squirrel-startup",
+      "./brand",
     ]);
   });
 });
