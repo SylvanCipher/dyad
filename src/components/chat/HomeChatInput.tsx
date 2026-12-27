@@ -319,7 +319,9 @@ export function HomeChatInput({
                         className="hover:bg-primary/20 rounded-sm p-0.5 transition-colors"
                         aria-label="Deselect app"
                         data-testid="home-app-selector-clear"
-                      />
+                      >
+                        <XIcon size={12} />
+                      </button>
                     )}
                   </TooltipTrigger>
                   <TooltipContent>
