@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { atom, useAtom } from "jotai";
 import { useSettings } from "@/hooks/useSettings";
 import { useSidebar } from "@/components/ui/sidebar";
+import { BRAND } from "@/brand";
 
 const hideBannerAtom = atom(false);
 
@@ -38,7 +39,8 @@ export function PrivacyBanner() {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-5 text-muted-foreground">
           <span className="font-medium text-foreground">
-            {t("telemetry.helpImprove")}
+            {/* Upstream translations hard-code "Dyad"; show this fork's visible name. */}
+            {t("telemetry.helpImprove").replace("Dyad", BRAND.name)}
           </span>{" "}
           {t("telemetry.noCodeOrMessages")}{" "}
           <button
