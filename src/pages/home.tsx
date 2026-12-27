@@ -33,6 +33,7 @@ import {
   useFirstPromptSend,
 } from "@/first_prompt/FirstPromptProvider";
 import { getHomeDefaultChatMode } from "@/lib/homeChatMode";
+import { HOME_SUBTITLE } from "@/brand";
 
 // Adding an export for attachments
 export interface HomeSubmitOptions {
@@ -185,7 +186,7 @@ export default function HomePage() {
               What do you want to build?
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
-              Describe your idea. Dyad will turn it into a working app.
+              {HOME_SUBTITLE}
             </p>
             <div className="mt-4 flex justify-center gap-3">
               <ImportAppButton
