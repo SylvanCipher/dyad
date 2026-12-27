@@ -8,10 +8,11 @@ import { DEFAULT_MODEL } from "./brand";
 
 const logger = log.scope("main_bootstrap");
 
-// Clean preview: in development the app runtime opens DevTools on launch (and
-// reloads once they are ready). Close DevTools on that first auto-open so the
-// window shows only Cipher. The View > Toggle Developer Tools menu item still
-// works afterwards. Set DYAD_OPEN_DEVTOOLS=1 to keep DevTools open on launch.
+// Clean preview: in development the app runtime opens DevTools on launch and
+// reloads the window once they are ready. Keep DevTools closed so the window
+// shows only Cipher, and run that same one-time reload so the runtime's
+// first-load handling is unchanged. The View > Toggle Developer Tools menu
+// item still works. Set DYAD_OPEN_DEVTOOLS=1 to get DevTools on launch.
 const keepDevToolsClosedOnLaunch =
   process.env.NODE_ENV === "development" &&
   process.env.DYAD_OPEN_DEVTOOLS !== "1";
@@ -20,15 +21,14 @@ if (keepDevToolsClosedOnLaunch) {
   app.on("browser-window-created", (_event, window) => {
     if (!pendingLaunchWindow) return;
     pendingLaunchWindow = false;
-    window.webContents.once("devtools-opened", () => {
-      // Let the open finish first. The runtime's own reload (300 ms later)
-      // still runs, so its first-load handling stays the same.
-      setImmediate(() => {
-        if (!window.isDestroyed()) {
-          window.webContents.closeDevTools();
+    const contents = window.webContents;
+    contents.openDevTools = () => {
+      setTimeout(() => {
+        if (!contents.isDestroyed()) {
+          contents.reloadIgnoringCache();
         }
-      });
-    });
+      }, 300);
+    };
   });
 }
 
